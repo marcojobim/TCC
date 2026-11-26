@@ -1,5 +1,5 @@
-## Ouro do TCC: Ignorar a massa de dados pesada para o GitHub não bloquear o push
-telemetry.json
+*.json
+.idea/
 
 ## Algoritmos e Compilação do .NET (Ignora binários e caches locais)
 [Dd]ebug/

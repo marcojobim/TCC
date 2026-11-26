@@ -13,17 +13,27 @@ public class TelemetryBenchmark
     [GlobalSetup]
     public void Setup()
     {
-        string filePath = Path.GetFullPath(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "../../../../telemetry.json"));
-
-        if (!File.Exists(filePath))
-        {
-            throw new FileNotFoundException($"File not found: {Path.GetFullPath(filePath)}");
-        }
+        string filePath = FindFileUpwards("scripts/payload_50mb.json");
 
         _fileBytes = File.ReadAllBytes(filePath);
-
         _classic = new ClassicTelemetryService();
         _optimized = new OptimizedTelemetryService();
+    }
+
+    private static string FindFileUpwards(string fileName)
+    {
+        var dir = new DirectoryInfo(AppDomain.CurrentDomain.BaseDirectory);
+
+        while (dir != null)
+        {
+            string candidate = Path.Combine(dir.FullName, fileName);
+            if (File.Exists(candidate))
+            {
+                return candidate;
+            }
+            dir = dir.Parent;
+        }
+        throw new FileNotFoundException("File not found");
     }
 
     [Benchmark(Baseline = true)]
